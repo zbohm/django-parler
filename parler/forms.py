@@ -251,7 +251,7 @@ class TranslatableModelFormMetaclass(ModelFormMetaclass):
             # as `modelform_factory()` includes a 'Meta' attribute.
             # The other options can be read from the base classes.
             form_new_meta = attrs.get("Meta", form_meta)
-            form_model = form_new_meta.model if form_new_meta else form_meta.model
+            form_model = getattr(form_new_meta, "model", form_meta.model) if form_new_meta else form_meta.model
 
             # Detect all placeholders at this class level.
             placeholder_fields = [
